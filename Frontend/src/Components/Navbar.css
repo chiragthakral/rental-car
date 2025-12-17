@@ -1,0 +1,125 @@
+/* ===========================
+   NAVBAR BASE
+=========================== */
+.simple-navbar {
+  width: 100%;
+  padding: 18px 40px;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.08);
+  animation: navSlide 0.8s ease-out;
+}
+
+/* Slide Down Animation */
+@keyframes navSlide {
+  from {
+    transform: translateY(-60px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===========================
+   LOGO
+=========================== */
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #fff;
+  text-decoration: none;
+  text-transform: uppercase;
+  position: relative;
+}
+
+/* Logo glow animation */
+.logo:hover {
+  color: #00eaff;
+  text-shadow: 0 0 15px #00eaff;
+  transition: 0.3s ease;
+}
+
+/* ===========================
+   NAV LINKS
+=========================== */
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-item {
+  color: #e4e4e4;
+  text-decoration: none;
+  font-size: 1.1rem;
+  position: relative;
+  padding: 5px 0;
+}
+
+/* Underline hover animation */
+.nav-item::after {
+  content: "";
+  width: 0%;
+  height: 2px;
+  background: #00eaff;
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  transition: 0.3s ease;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+.nav-item:hover {
+  color: #00eaff;
+}
+
+/* ===========================
+   ORDER BUTTON
+=========================== */
+.order-btn {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #00eaff, #0077ff);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-size: 1rem;
+  box-shadow: 0 0 10px rgba(0, 170, 255, 0.4);
+}
+
+/* Button hover effects */
+.order-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(0, 180, 255, 0.6);
+}
+
+/* ===========================
+   MOBILE RESPONSIVE
+=========================== */
+@media (max-width: 768px) {
+  .simple-navbar {
+    padding: 15px 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+}
