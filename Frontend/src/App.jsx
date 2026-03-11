@@ -7,13 +7,13 @@ import MyBooking from './Pages/MyBooking'
 import Contact from './Pages/Contact'
 import Details from './Pages/Details'
 import Order from './Pages/Order'
+import Slice from './Pages/Slice'
 
 
 
 function App() {
   return (
     <Router>
-      <Navbar/>
       <Routes>
         <Route path='' element={<Home/>}/>
         <Route path='/Cars' element={<Cars/>}/>
@@ -21,6 +21,7 @@ function App() {
         <Route path='/Contact' element={<Contact/>}/>
         <Route path='/Details/:id' element={<Details/>}/>
         <Route path='/Order' element={<Order/>}/>
+        <Route path='/slice' element={<Slice/>}/>
       </Routes>
     </Router>
   )

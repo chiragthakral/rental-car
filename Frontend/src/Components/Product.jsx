@@ -9,8 +9,8 @@ function Product() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:3000/`)
-      .then((res) => setproducts(res.data.Cars))
+      .get(`http://localhost:3000/car`)
+      .then((res) => setproducts(res.data))
       .catch((err) => console.log(err));
   }, []);
 
@@ -26,8 +26,8 @@ function Product() {
       <h1 className="title">Available Rental Cars</h1>
       <div className="car-grid">
         {products.map((car) => (
-          <div key={car.id} className="car-card">
-            <Link to={`/Details/${car.id}`}>
+          <div key={car._id} className="car-card">
+            <Link to={`/Details/${car._id}`}>
               <img src={car.image} alt={car.name} className="car-image" />
             </Link>
             <h2>{car.name}</h2>
@@ -37,7 +37,7 @@ function Product() {
             <p><strong>Quality:</strong> {car.quality}</p>
 
           
-            <button className="rent-btn" onClick={() => handleRent(car.id)}>
+            <button className="rent-btn" onClick={() => handleRent(car._id)}>
               Rent Now
             </button>
           </div>

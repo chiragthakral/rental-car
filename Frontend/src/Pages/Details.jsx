@@ -10,13 +10,13 @@ function Details() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:3000/${id}`)
+      .get(`http://localhost:3000/car/details/${id}`)
       .then((res) => setProduct(res.data))
       .catch((err) => console.log(err));
   }, [id]);
 
   const orderNow = (product) => {
-    navigate(`/MyBooking/${product.id}`);
+    navigate(`/MyBooking/${product._id}`);
   };
 
   if (!product) return <h2 className="loading">Loading Product...</h2>;

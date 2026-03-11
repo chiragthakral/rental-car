@@ -10,7 +10,7 @@ export default function MyBooking() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:3000/${id}`)
+      .get(`http://localhost:3000/car/${id}`)
       .then((res) => {
         setProduct(res.data);
         setFormData({
@@ -50,7 +50,7 @@ export default function MyBooking() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    axios.post('http://localhost:3000/orders',formData)
+    axios.post('http://localhost:3000/order',formData)
     .then((res)=>console.log(res))
     .catch((err)=>console.log(err))
 
@@ -91,8 +91,8 @@ export default function MyBooking() {
 
         <h2 className="section-title">Car Booking Details</h2>
         <div className="input-group">
-          <input type="text" name="carName" readOnly placeholder="Car Name" value={formData.carName} onChange={handleChange} required />
-          <input type="text" name="carModel" readOnly placeholder="Car Model" value={formData.carModel} onChange={handleChange} required />
+          <input type="text" name="carName" readOnly placeholder="Car Name" value={formData.carName}/>
+          <input type="text" name="carModel" readOnly placeholder="Car Model" value={formData.carModel}/>
           <input type="date" name="bookingDate" value={formData.bookingDate} onChange={handleChange} required />
           <input type="text" name="pickupLocation" placeholder="Pickup Location" value={formData.pickupLocation} onChange={handleChange} required />
           <input type="text" name="dropLocation" placeholder="Drop Location" value={formData.dropLocation} onChange={handleChange} required />
